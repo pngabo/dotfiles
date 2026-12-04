@@ -196,7 +196,8 @@ return {
   -- ============================================================
   -- :DBUI to open. Add connections from the UI, or via env var, e.g.
   --   export DATABASE_URL=postgres://user:pass@localhost:5432/mydb
-  -- (dadbod-ui auto-detects DATABASE_URL / DBUI_URL)
+  -- (dadbod-ui is pointed at $DATABASE_URL below — the Next.js/Prisma/
+  --  Drizzle convention. DB_UI_<NAME>=... lines in a project .env also work)
   {
     "kristijanhusak/vim-dadbod-ui",
     dependencies = {
@@ -209,6 +210,7 @@ return {
       vim.g.db_ui_use_nerd_fonts = 1
       vim.g.db_ui_show_database_icon = 1
       vim.g.db_ui_save_location = vim.fn.stdpath "data" .. "/db_ui"
+      vim.g.db_ui_env_variable_url = "DATABASE_URL"
     end,
   },
 
