@@ -6,7 +6,10 @@
 local M = {}
 
 M.base46 = {
-	theme = "onedark",
+	theme = "rosepine-dawn",
+
+	-- theme highlights for plugins added on top of NvChad's defaults
+	integrations = { "dap", "diffview", "trouble", "todo", "render-markdown", "git-conflict" },
 
 	-- hl_override = {
 	-- 	Comment = { italic = true },

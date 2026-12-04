@@ -1,3 +1,6 @@
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
 
@@ -28,6 +31,9 @@ require("lazy").setup({
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
+for _, name in ipairs { "diffview", "trouble", "todo", "render-markdown", "git-conflict" } do
+  pcall(dofile, vim.g.base46_cache .. name) -- "dap" is loaded in configs/dap.lua
+end
 
 require "options"
 require "autocmds"
