@@ -1,0 +1,6 @@
+# Folders tmux-sessionizer (⌃F in Neovim) offers.
+# One per line:  PATH  DEPTH
+#   DEPTH = how many levels below PATH to list (0 = just PATH itself)
+~/Developer 2
+~/Desktop/aws-codecommit 1
+~/.config/nvim 0

@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# tmux-sessionizer — fuzzy-pick a project folder, then jump to its tmux session
+# (creating it, started in that folder, if it doesn't exist yet).
+#
+#   tmux-sessionizer            pick with fzf
+#   tmux-sessionizer <dir>      go straight to <dir>
+#   tmux-sessionizer --list     print the folders it would offer
+#
+# In Neovim: ⌃F (opens this in a new tmux window).
+#
+# Folders searched: one "PATH DEPTH" per line in
+#   ~/.config/tmux-sessionizer/dirs
+# (DEPTH = how many levels below PATH to offer; 0 = PATH itself). Without that file the
+# defaults below are used.
+set -euo pipefail
+
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-sessionizer/dirs"
+
+search_roots() {
+  if [[ -f "$CONF" ]]; then
+    grep -vE '^[[:space:]]*(#|$)' "$CONF"
+  else
+    printf '%s\n' \
+      "$HOME/Developer 2" \
+      "$HOME/Desktop/aws-codecommit 1" \
+      "$HOME/.config/nvim 0"
+  fi
+}
+
+candidates() {
+  search_roots | while read -r dir depth; do
+    dir="${dir/#\~/$HOME}"
+    [[ -d "$dir" ]] || continue
+    if [[ "${depth:-1}" == 0 ]]; then echo "$dir"; continue; fi
+    find "$dir" -mindepth 1 -maxdepth "${depth:-1}" -type d \
+      -not -name '.*' -not -path '*/.git/*' -not -path '*/node_modules*' 2>/dev/null
+  done | sort -u
+}
+
+if [[ "${1:-}" == "--list" ]]; then
+  candidates
+  exit 0
+fi
+
+if [[ $# -ge 1 ]]; then
+  selected="$1"
+else
+  selected=$(candidates | fzf --prompt="project › " --height=100% --reverse \
+    --header="return: open / switch  ·  esc: cancel") || exit 0
+fi
+[[ -n "${selected:-}" && -d "$selected" ]] || exit 0
+
+# tmux session names can't contain . or :
+name=$(basename "$selected" | tr '.:' '__')
+
+if ! tmux info &>/dev/null; then          # no tmux server yet → start one here
+  exec tmux new-session -s "$name" -c "$selected"
+fi
+
+tmux has-session -t="$name" 2>/dev/null || tmux new-session -ds "$name" -c "$selected"
+
+if [[ -n "${TMUX:-}" ]]; then
+  tmux switch-client -t "$name"
+else
+  exec tmux attach-session -t "$name"
+fi

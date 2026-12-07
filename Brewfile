@@ -1,0 +1,21 @@
+# brew bundle   — installs everything these dotfiles expect
+brew "git"
+brew "stow"
+brew "neovim"
+brew "tmux"
+brew "fzf"
+brew "ripgrep"
+brew "fd"
+brew "lazygit"
+brew "eza"
+brew "fnm"
+brew "go"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+cask "ghostty"
+cask "font-jetbrains-mono-nerd-font"
+
+# Only needed to re-record Neovim Sensei animations
+# brew "vhs"
+# brew "ffmpeg"
+# brew "ttyd"

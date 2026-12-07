@@ -1,0 +1,12 @@
+.DS_Store
+*.pdf
+_print.html
+__pycache__/
+
+# Neovim Sensei build artefacts
+sensei/demo/
+sensei/work/
+sensei/out/
+sensei/sheets/
+sensei/rec/tapes/
+sensei/rec/bin/

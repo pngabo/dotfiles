@@ -1,0 +1,4 @@
+theme = dark:Rose Pine,light:Rose Pine Dawn
+
+# Left ⌥ option acts as Alt/Meta (Neovim/tmux ⌥ shortcuts like ⌥I); right ⌥ still types é ü ™
+macos-option-as-alt = left

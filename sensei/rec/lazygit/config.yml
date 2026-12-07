@@ -1,0 +1,6 @@
+disableStartupPopups: true
+gui:
+  showRandomTip: false
+  nerdFontsVersion: "3"
+update:
+  method: never
