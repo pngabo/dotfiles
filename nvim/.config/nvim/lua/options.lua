@@ -5,6 +5,10 @@ require "nvchad.options"
 -- local o = vim.o
 -- o.cursorlineopt ='both' -- to enable cursorline!
 
+-- Relative line numbers (current line shows its absolute number) → 5j, 12k, d3j
+vim.o.number = true
+vim.o.relativenumber = true
+
 -- ============================================================
 -- Save pipeline (single, ordered, synchronous)
 --   1. organize imports  (ts_ls, TS/TSX only)
